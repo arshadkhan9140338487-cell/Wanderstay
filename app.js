@@ -8,7 +8,9 @@ const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
 const Joi = require("joi");
-const listingSchema = require("./schema.js");
+const {listingSchema, reviewSchema} = require("./schema.js");
+const Review= require("./models/review.js");
+//const reviewSchema= require("./schema.js");
 
 main()
   .then(() => {
@@ -39,6 +41,16 @@ const validateListing = (req, res, next) => {
   }
 };
 
+const validateReview= (req, res, next)=>{
+  let {error}= reviewSchema.validate(req.body);
+  if(error){
+    let errMsg= error.details.map((el) => el.message).join(",");
+    throw new ExpressError(400, errMsg);
+  }else{
+    next();
+  }
+}
+
 app.get("/", (req, res) => {
   res.send("This is Root.");
 });
@@ -61,7 +73,7 @@ app.get(
   "/listings/:id",
   wrapAsync(async (req, res, next) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id);
+    const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
       return next(new ExpressError(400, "Listing not found."));
     }
@@ -108,10 +120,32 @@ app.delete(
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
-    console.log(deletedListing);
+    //console.log(deletedListing);
     res.redirect("/listings");
   }),
 );
+
+//Create Route for Review
+app.post("/listings/:id/review", validateReview, wrapAsync( async (req, res)=>{
+  let {id}= req.params;
+  let listing= await Listing.findById(id);
+  const review= new Review(req.body.review);
+  listing.reviews.push(review);
+
+  await review.save();
+  await listing.save();
+  res.redirect(`/listings/${id}`);
+}));
+
+//Delete Review Route
+app.delete("/listings/:id/review/:reviewId", async (req, res)=>{
+  let {id, reviewId}= req.params;
+  //console.log(reviewId);
+  await Listing.findByIdAndUpdate(id, {$pull: {reviews: reviewId}}, );
+  await Review.findByIdAndDelete(reviewId);
+
+  res.redirect(`/listings/${id}`);
+});
 
 // let listing= new Listing({
 //     title: "My new Villa",

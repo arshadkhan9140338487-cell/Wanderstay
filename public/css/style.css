@@ -76,7 +76,7 @@ body{
 }
 
 /* Cards */
-.card{
+.listing-card{
     border: none !important;
     margin-bottom: 2rem;
     
@@ -97,7 +97,12 @@ body{
     color: #222222;
 }
 
-.row{
+/* .row{
+    display: flex;
+    justify-content: center;
+} */
+
+.row-center{
     display: flex;
     justify-content: center;
 }

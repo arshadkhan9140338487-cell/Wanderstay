@@ -1,9 +1,9 @@
 <% layout("/layouts/boilerplate") %>
 <body>
-  <div class="row row-clos-lg-3 row-cols-md-2 row-cols-sm-1" >
+  <div class="row row-center row-clos-lg-3 row-cols-md-2 row-cols-sm-1" >
     <h3>All Listings</h3>
     <%for(listing of allListings){ %>
-    <section class="card" style="width: 20rem"> 
+    <section class="card listing-card" style="width: 20rem"> 
      <a href="/listings/<%= listing._id %>" class="listing-link">
   <img src="<%= listing.image %>" class="card-img-top" alt="listing_image" style="height: 20rem">
   <div class="card-img-overlay"></div>
