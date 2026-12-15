@@ -15,6 +15,15 @@
           <a class="nav-link" href="/listings">All listings</a>
           <a class="nav-link" href="/listings/new">Create new listing</a>
         </div>
+        <div class="nav navbar-nav ms-auto">
+          <% if(!currUser){ %>
+           <a class="nav-link" href="/signup">Signup</a>
+           <a class="nav-link" href="/login">Login</a>
+          <% } %>
+          <% if(currUser){ %>
+          <a class="nav-link" href="/logout">Logout</a>
+          <% } %>
+        </div>
       </div>
     </dialog>
   </div>

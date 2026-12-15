@@ -1,28 +1,18 @@
 const express= require("express");
 const router= express.Router({mergeParams: true});
 
-const { reviewSchema } = require("../schema.js");
-
 const wrapAsync = require("../utils/wrapAsync.js");
-const ExpressError = require("../utils/ExpressError.js");
 const Listing = require("../models/listing.js");
 const Review= require("../models/review.js");
+const { isLoggedIn, isReviewAuthor, validateReview } = require("../middleware.js");
 
-const validateReview= (req, res, next)=>{
-  let {error}= reviewSchema.validate(req.body);
-  if(error){
-    let errMsg= error.details.map((el) => el.message).join(",");
-    throw new ExpressError(400, errMsg);
-  }else{
-    next();
-  }
-}
 
 //Create Route for Review
-router.post("/", validateReview, wrapAsync( async (req, res)=>{
+router.post("/", isLoggedIn, validateReview, wrapAsync( async (req, res)=>{
   let {id}= req.params;
   let listing= await Listing.findById(id);
   const review= new Review(req.body.review);
+  review.author= req.user._id;
   listing.reviews.push(review);
 
   await review.save();
@@ -32,7 +22,7 @@ router.post("/", validateReview, wrapAsync( async (req, res)=>{
 }));
 
 //Delete Review Route
-router.delete("/:reviewId", async (req, res)=>{
+router.delete("/:reviewId",isLoggedIn, isReviewAuthor, async (req, res)=>{
   let {id, reviewId}= req.params;
   //console.log(reviewId);
   await Listing.findByIdAndUpdate(id, {$pull: {reviews: reviewId}}, );
