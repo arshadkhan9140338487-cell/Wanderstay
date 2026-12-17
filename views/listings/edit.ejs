@@ -2,7 +2,13 @@
 <div class="row row-center mt-4">
   <div class="col-10">
     <h3>New listing details</h3>
-    <form action="/listings/<%= listing._id %>/edit?_method=PUT" method="POST" novalidate data-bs-validate>
+    <form
+      action="/listings/<%= listing._id %>/edit?_method=PUT"
+      method="POST"
+      novalidate
+      data-bs-validate
+      enctype="multipart/form-data"
+    >
       <div>
         <label for="title" class="form-label">Title</label>
         <input
@@ -15,23 +21,32 @@
         <div class="invalid-feedback">Title is required.</div>
       </div>
 
-      <div>
+      <div class="mb-3">
         <label for="description" class="form-label">Description</label>
-        <textarea name="listing[description]" id="" class="form-control" required>
+        <textarea
+          name="listing[description]"
+          id=""
+          class="form-control"
+          required
+        >
 <%= listing.description %>
-</textarea>
-<div class="invalid-feedback">Please add a description.</div>
+</textarea
+        >
+        <div class="invalid-feedback">Please add a description.</div>
       </div>
 
       <div>
-        <label for="image" class="form-label">Image</label>
-        <input
-          type="text"
-          name="listing[image]"
-          value="<%= listing.image %>"
-          class="form-control"
-          required
+        <label for="image" class="form-label">Original Listing Image</label>
+        <br />
+        <img
+          src="<%=originalImageUrl %>"
+          class="img-thumbnail"
+          alt="Original-Image"
         />
+      </div>
+      <div>
+        <label for="image" class="form-label">Upload New Image</label>
+        <input type="file" name="listing[image]" class="form-control" />
         <div class="invalid-feedback">Image is required.</div>
       </div>
 

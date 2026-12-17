@@ -20,8 +20,13 @@ module.exports.showListing = async (req, res, next) => {
   };
 
 module.exports.newListing = async (req, res) => {
+
+ let {path, filename} = req.file;
+ console.log(path, "..", filename);
       const listing = new Listing(req.body.listing);
       listing.owner = req.user._id;
+      listing.image.url = path;
+      listing.image.filename = filename;
       await listing.save();
       req.flash("success", "New Listing Created.");
       res.redirect("/listings");
@@ -34,13 +39,26 @@ module.exports.editListing = async (req, res) => {
       req.flash("error", "Listing you are requested for does not exist.")
       return res.redirect("/listings");
     }
-    res.render("listings/edit.ejs", { listing });
+    let originalImageUrl= listing.image.url;
+    originalImageUrl= originalImageUrl.replace("/upload", "/upload/h_300,w_250");
+    console.log(originalImageUrl);
+
+    res.render("listings/edit.ejs", { listing, originalImageUrl });
   };
 
 module.exports.editListingSave = async (req, res) => {
     let { id } = req.params;
+    
     //console.log({...req.body.listing});
-    await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    let listing= await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+
+    if(typeof req.file !== "undefined"){
+    let {path, filename} = req.file;
+    listing.image.url = path;
+    listing.image.filename = filename;
+    await listing.save();
+    };
+
     req.flash("success", "Listing Updated Successfully.");
     res.redirect(`/listings/${id}`);
   };

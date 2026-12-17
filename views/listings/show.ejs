@@ -4,7 +4,7 @@
     <h3 class="mt-3"><%= listing.title %></h3>
     <div class="card mb-3 col-10">
       <img
-        src="<%= listing.image %>"
+        src="<%= listing.image.url %>"
         class="card-img-top show-image"
         alt="listing-image"
       />
@@ -39,17 +39,21 @@
         <form action="/listings/<%= listing._id %>/review" method="POST" data-bs-validate novalidate>
           <div class="col-5 from-field">
             <label for="rating" class="form-label">Rating</label>
-            <div class="form-range">
-              <input
-                type="range"
-                id="rating"
-                min="1"
-                max="5"
-                class="form-range-input"
-                name="review[rating]"
-              />
-            </div>
+            <fieldset class="starability-fade">
+              <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+              <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+              <label for="first-rate1" title="Terrible">1 star</label>
+              <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+              <label for="first-rate2" title="Not good">2 stars</label>
+              <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+              <label for="first-rate3" title="Average">3 stars</label>
+              <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+              <label for="first-rate4" title="Very good">4 stars</label>
+              <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+              <label for="first-rate5" title="Amazing">5 stars</label>
+            </fieldset>
           </div>
+          
           <div class="mb-3 from-field">
             <label for="comment" class="form-label">Comment</label>
 
@@ -81,7 +85,9 @@
     <div class="card mb-3 p-3 col-5 ms-3">
   <div class="card-body">
     <h4 class="card-title">@<%= review.author.username %></h4>
-    <p class="card-subtitle fg-3"><%= review.rating %> Stars</p>
+
+  <p class="starability-result" data-rating="<%= review.rating %>">
+  </p>
     <p class="card-text"><%= review.comment %></p>
     
     <% if(currUser && currUser._id.equals(review.author._id)){ %>

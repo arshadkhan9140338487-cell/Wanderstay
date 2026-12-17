@@ -3,7 +3,7 @@
 <div class="row row-center">
   <div class="col-10">
     <h3>New listing details</h3>
-    <form action="/listings" method="POST" data-bs-validate novalidate>
+    <form action="/listings" method="POST" data-bs-validate novalidate enctype="multipart/form-data">
       <div class="from-field">
         <label for="listing-title" class="form-label">Title</label>
         <input
@@ -30,12 +30,11 @@
       </div>
 
       <div class="from-field">
-        <label for="listing-image" class="form-label">Image URL/Link</label>
+        <label for="listing-image" class="form-label">Upload Image</label>
         <input
-          type="text"
+          type="file"
           id="listing-image"
           name="listing[image]"
-          placeholder="Enter image URL/Link here."
           class="form-control"
         />
       </div>
