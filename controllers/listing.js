@@ -1,4 +1,8 @@
 const Listing = require("../models/listing");
+const mbxStyles = require('@mapbox/mapbox-sdk/services/geocoding');
+const mapToken = process.env.MAP_API_KEY;
+const geocodingClient = mbxStyles({ accessToken: mapToken });
+
 
 module.exports.index = async (req, res) => {
     let allListings = await Listing.find({});
@@ -20,13 +24,21 @@ module.exports.showListing = async (req, res, next) => {
   };
 
 module.exports.newListing = async (req, res) => {
+  const response= await geocodingClient.forwardGeocode({
+  query: req.body.listing.location,
+  limit: 1
+})
+  .send()
+  // console.log(response.body.features[0].geometry);
+  // return res.send("Done");
 
  let {path, filename} = req.file;
- console.log(path, "..", filename);
+ //console.log(path, "..", filename);
       const listing = new Listing(req.body.listing);
       listing.owner = req.user._id;
       listing.image.url = path;
       listing.image.filename = filename;
+      listing.geometry = response.body.features[0].geometry;
       await listing.save();
       req.flash("success", "New Listing Created.");
       res.redirect("/listings");
