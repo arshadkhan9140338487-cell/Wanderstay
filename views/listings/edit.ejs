@@ -50,6 +50,23 @@
         <div class="invalid-feedback">Image is required.</div>
       </div>
 
+      <div class="form-field">
+  <label for="listing-category" class="form-label">Category</label>
+  <select class="form-control" name="listing[category]" id="listing-category">
+    <option><%= listing.category %></option>
+    <option value="Trending">Trending</option>
+    <option value="Mountains">Mountains</option>
+    <option value="Homes">Homes</option>
+    <option value="Hotels">Hotels</option>
+    <option value="Farm">Farm</option>
+    <option value="City">City</option>
+    <option value="Beach">Beach</option>
+    <option value="Pools">Pools</option>
+    <option value="Camping">Camping</option>
+    <option value="Arctic">Arctic</option>
+  </select>
+</div>
+
       <div class="row">
         <div class="col-4">
           <label for="price" class="form-label">Price</label>

@@ -3,7 +3,6 @@ if(process.env.NODE_ENV != "production"){
   require('dotenv').config();
 }
 
-//console.log(process.env);
 
 const express = require("express");
 const app = express();
@@ -15,14 +14,15 @@ const ExpressError = require("./utils/ExpressError.js");
 const listings = require("./routes/listing.js");
 const reviews= require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const categoryFeature = require("./routes/features/index-page/category.js");
 const User = require("./models/user.js");
 const session = require("express-session");
+const {MongoStore, createWebCryptoAdapter} = require('connect-mongo');
 const flash = require("connect-flash");
 const passport = require("passport")
 const LocalStrategy = require("passport-local");
-const cloudinary = require("cloudinary");
 
-
+const dbUrl = process.env.DB_URL
 main()
   .then(() => {
     console.log("Connected to DB.");
@@ -32,7 +32,7 @@ main()
   });
 
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+  await mongoose.connect(dbUrl);
 }
 
 app.set("view engine", "ejs");
@@ -42,14 +42,24 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+const store= MongoStore.create({
+  mongoUrl: dbUrl,
+  cryptoAdapter: createWebCryptoAdapter({
+    secret: process.env.SESSION_SECRET,
+  }),
+  touchAfter: 24 * 3600
+})
 
+store.on("error", ()=>{
+  console.log("ERROR IN MONGO SESSION STORE", err );
+});
 
 const sessionOptions = {
-  secret: "mySuperSecretCode",
+  store,
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: true,
   cookie: {
-    //expires: 1000 * 60 * 60 * 24 * 7,
     maxAge: 1000 * 60 * 60 * 24 * 7,
     httpOnly: true
   }
@@ -58,11 +68,6 @@ const sessionOptions = {
 
 app.use(session(sessionOptions));
 app.use(flash());
-
-// passport.initialize();
-// passport.session();
-
-
 
 passport.use(new LocalStrategy(User.authenticate()));
 app.use(passport.initialize());
@@ -79,25 +84,16 @@ app.use((req, res, next)=>{
   next();
 });
 
-
-app.get("/", (req, res) => {
-  res.send("This is Root.");
-});
-
-// app.use((req, res, next) => {
-//   console.log({
-//     path: req.originalUrl,
-//     sessionID: req.sessionID,
-//     passportUser: req.session?.passport?.user,
-//     authenticated: req.isAuthenticated(),
-//     username: req.user?.username
-//   });
-//   next();
-// });
-
 app.use("/", userRouter);
 app.use("/listings", listings);
+app.use("/listings/category", categoryFeature);
+
+app.get("/listings/search", (req, res)=>{
+  console.log(req.query);
+})
+
 app.use("/listings/:id/review", reviews);
+
 
 
 app.all("/*splat", (req, res, next) => {

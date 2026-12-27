@@ -3,7 +3,13 @@
 <div class="row row-center">
   <div class="col-10">
     <h3>New listing details</h3>
-    <form action="/listings" method="POST" data-bs-validate novalidate enctype="multipart/form-data">
+    <form
+      action="/listings"
+      method="POST"
+      data-bs-validate
+      novalidate
+      enctype="multipart/form-data"
+    >
       <div class="from-field">
         <label for="listing-title" class="form-label">Title</label>
         <input
@@ -29,7 +35,7 @@
         <div class="invalid-feedback">Please write a discription.</div>
       </div>
 
-      <div class="from-field">
+      <div class="from-field mb-3">
         <label for="listing-image" class="form-label">Upload Image</label>
         <input
           type="file"
@@ -38,6 +44,23 @@
           class="form-control"
         />
       </div>
+
+      <div class="form-field">
+  <label for="listing-category" class="form-label">Category</label>
+  <select class="form-control" name="listing[category]" id="listing-category">
+    <option>Select category.</option>
+    <option value="Trending">Trending</option>
+    <option value="Mountains">Mountains</option>
+    <option value="Homes">Homes</option>
+    <option value="Hotels">Hotels</option>
+    <option value="Farm">Farm</option>
+    <option value="City">City</option>
+    <option value="Beach">Beach</option>
+    <option value="Pools">Pools</option>
+    <option value="Camping">Camping</option>
+    <option value="Arctic">Arctic</option>
+  </select>
+</div>
 
       <div class="row row-center">
         <div class="from-field col-4">

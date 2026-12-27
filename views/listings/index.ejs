@@ -1,8 +1,55 @@
+
 <% layout("/layouts/boilerplate") %>
   <div class="row row-center row-clos-lg-3 row-cols-md-2 row-cols-sm-1" >
-    <h3>All Listings </h3>
+    <div id="icons">
+      
+      <div class="icon one" type="button" id="trending"><i class="fa-solid fa-fire-flame-curved"></i>
+      <p>Trending</p>
+      </div>
+      
+      <div class="icon one" type="button" id="mountains"><i class="fa-solid fa-mountain-sun"></i>
+      <p>Mountains</p>
+      </div>
+      <div class="icon one" type="button" id="homes"><i class="fa-regular fa-house"></i>
+      <p>Homes</p>
+      </div>
+      <div class="icon one" type="button" id="hotels"><i class="fa-solid fa-bed"></i>
+      <p>Hotels</p>
+      </div>
+      <div class="icon one" type="button" id="farm"><i class="fa-solid fa-cow"></i>
+      <p>Farm</p>
+      </div>
+      
+      <div class="icon two" type="button" id="city"><i class="fa-solid fa-city"></i>
+      <p>city</p>
+      </div>
+      <div class="icon two" type="button" id="beach"><i class="fa-solid fa-umbrella-beach"></i>
+      <p>Beach</p>
+      </div>
+      <div class="icon two" type="button" id="pools"><i class="fa-solid fa-person-swimming"></i>
+      <p>Pools</p>
+      </div>
+      <div class="icon two" type="button" id="camping"><i class="fa-solid fa-campground"></i>
+      <p>Camping</p>
+      </div>
+
+      <div class="icon two" type="button" id="arctic"><i class="fa-regular fa-snowflake"></i>
+      <p>Arctic</p>
+      </div>
+
+      <div class="icon switch-icon">
+        <div class="form-field">
+  <div class="switch switch-lg">
+    <input type="checkbox" value="" id="switchSizeLg" role="switch" switch unchecked>
+  </div>
+  <label for="switchSizeLg">Price after taxes</label>
+</div>
+      </div>
+    </div>
+    
     <%for(listing of allListings){ %>
-    <section class="card listing-card" style="width: 20rem"> 
+      
+    <section class="card listing-card" > 
      <a href="/listings/<%= listing._id %>" class="listing-link">
   <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem">
   <div class="card-img-overlay"></div>
@@ -15,4 +62,3 @@
 
    <%}%>
    </div>
-

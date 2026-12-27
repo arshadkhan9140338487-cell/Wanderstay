@@ -27,3 +27,15 @@
     });
   }
 })();
+
+//JS for category filter
+document.getElementById("trending").addEventListener("click",()=> window.location.href="/listings/category/trending");
+document.getElementById("mountains").addEventListener("click",()=> window.location.href="/listings/category/mountains");
+document.getElementById("homes").addEventListener("click",()=> window.location.href="/listings/category/homes");
+document.getElementById("hotels").addEventListener("click",()=> window.location.href="/listings/category/hotels");
+document.getElementById("farm").addEventListener("click",()=> window.location.href="/listings/category/farm");
+document.getElementById("city").addEventListener("click",()=> window.location.href="/listings/category/city");
+document.getElementById("beach").addEventListener("click",()=> window.location.href="/listings/category/beach");
+document.getElementById("pools").addEventListener("click",()=> window.location.href="/listings/category/pools");
+document.getElementById("camping").addEventListener("click",()=> window.location.href="/listings/category/camping");
+document.getElementById("arctic").addEventListener("click",()=> window.location.href="/listings/category/arctic");
